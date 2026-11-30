@@ -59,6 +59,8 @@ DEBUG_DIR = Path(__file__).resolve().parents[1] / "debug"
 PRIMEIRO_ANO_CBF = 2012   # primeira edição disponível na tabela da CBF
 RODADA_DELAY = 0.3        # pausa extra entre rodadas (segundos)
 RENDER_TIMEOUT = 20_000   # espera máxima pela renderização dos cards (ms)
+PAGE_LOAD_TIMEOUT = 45_000  # espera pelo 1º card ao abrir a página (ms)
+PAGE_LOAD_TENTATIVAS = 3    # tentativas de abrir a página antes de desistir
 
 # Seletores por fragmento de classe: o Next.js gera sufixos hasheados
 # (ex.: styles_gameCardContainer__qbcs6), então casamos pelo prefixo estável
@@ -97,10 +99,25 @@ def abrir_pagina_ano(page: Page, ano: int) -> Locator:
     url = CBF_TABELA_URL.format(ano=ano)
     logger.info(f"  Abrindo: {url}")
 
-    page.goto(url, wait_until="domcontentloaded", timeout=60_000)
-
-    # Aguarda ao menos um card real de jogo aparecer
-    page.wait_for_selector(SEL_CARD, state="visible", timeout=RENDER_TIMEOUT)
+    # O runner do GitHub Actions às vezes recebe a página lenta/incompleta
+    # (hidratação do Next.js não termina). Tenta algumas vezes antes de falhar.
+    for tentativa in range(1, PAGE_LOAD_TENTATIVAS + 1):
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+        status = resp.status if resp else "?"
+        try:
+            # Aguarda ao menos um card real de jogo aparecer
+            page.wait_for_selector(SEL_CARD, state="visible", timeout=PAGE_LOAD_TIMEOUT)
+            break
+        except PWTimeout:
+            titulo = page.title()
+            logger.warning(
+                f"  Tentativa {tentativa}/{PAGE_LOAD_TENTATIVAS}: cards não renderizaram "
+                f"(HTTP {status}, título: {titulo!r}, URL final: {page.url})"
+            )
+            _dump_debug(page, f"tentativa_{ano}_{tentativa}")
+            if tentativa == PAGE_LOAD_TENTATIVAS:
+                raise
+            page.wait_for_timeout(5_000 * tentativa)
 
     aside = page.locator("aside").filter(has_text="Jogos").first
     aside.wait_for(state="visible", timeout=RENDER_TIMEOUT)
