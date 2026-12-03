@@ -21822,13 +21822,13 @@
 21821,2026,2026-11-29,Mirassol,Athletico Paranaense,SP,PR,3.0,0.0,V,D,NORMAL,R37,Pontos Corridos,False,False,3,3,-3,3,0
 21822,2026,2026-11-29,Internacional,Red Bull Bragantino,RS,SP,1.0,0.0,V,D,NORMAL,R37,Pontos Corridos,False,False,1,1,-1,3,0
 21823,2026,2026-11-29,Atlético Mineiro,Vasco,MG,RJ,0.0,2.0,D,V,NORMAL,R37,Pontos Corridos,False,False,2,-2,2,0,3
-21824,2026,2026-12-02,Flamengo,Chapecoense,RJ,SC,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21825,2026,2026-12-02,Vasco,Vitória,RJ,BA,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21826,2026,2026-12-02,Santos,Botafogo,SP,RJ,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21827,2026,2026-12-02,Palmeiras,Coritiba,SP,PR,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21828,2026,2026-12-02,Red Bull Bragantino,Fluminense,SP,RJ,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21829,2026,2026-12-02,Cruzeiro,Internacional,MG,RS,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21830,2026,2026-12-02,Grêmio,Mirassol,RS,SP,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21831,2026,2026-12-02,Athletico Paranaense,São Paulo,PR,SP,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21832,2026,2026-12-02,Bahia,Atlético Mineiro,BA,MG,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
-21833,2026,2026-12-02,Remo,Corinthians,PA,SP,,,,,NORMAL,R38,Pontos Corridos,False,False,,,,,
+21824,2026,2026-12-02,Flamengo,Chapecoense,RJ,SC,0.0,0.0,E,E,NORMAL,R38,Pontos Corridos,False,False,0,0,0,1,1
+21825,2026,2026-12-02,Vasco,Vitória,RJ,BA,3.0,0.0,V,D,NORMAL,R38,Pontos Corridos,False,False,3,3,-3,3,0
+21826,2026,2026-12-02,Santos,Botafogo,SP,RJ,4.0,0.0,V,D,NORMAL,R38,Pontos Corridos,False,False,4,4,-4,3,0
+21827,2026,2026-12-02,Palmeiras,Coritiba,SP,PR,1.0,1.0,E,E,NORMAL,R38,Pontos Corridos,False,False,2,0,0,1,1
+21828,2026,2026-12-02,Red Bull Bragantino,Fluminense,SP,RJ,2.0,1.0,V,D,NORMAL,R38,Pontos Corridos,False,False,3,1,-1,3,0
+21829,2026,2026-12-02,Cruzeiro,Internacional,MG,RS,3.0,2.0,V,D,NORMAL,R38,Pontos Corridos,False,False,5,1,-1,3,0
+21830,2026,2026-12-02,Grêmio,Mirassol,RS,SP,1.0,0.0,V,D,NORMAL,R38,Pontos Corridos,False,False,1,1,-1,3,0
+21831,2026,2026-12-02,Athletico Paranaense,São Paulo,PR,SP,1.0,1.0,E,E,NORMAL,R38,Pontos Corridos,False,False,2,0,0,1,1
+21832,2026,2026-12-02,Bahia,Atlético Mineiro,BA,MG,2.0,1.0,V,D,NORMAL,R38,Pontos Corridos,False,False,3,1,-1,3,0
+21833,2026,2026-12-02,Remo,Corinthians,PA,SP,0.0,3.0,D,V,NORMAL,R38,Pontos Corridos,False,False,3,-3,3,0,3
